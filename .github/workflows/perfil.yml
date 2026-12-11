@@ -7,8 +7,10 @@ on:
     branches: [main]
   workflow_dispatch:
 
+# Only the publish job can write, and only to this repository's output branch.
+# Third-party actions are pinned by commit, so a moved tag can't change what runs here.
 permissions:
-  contents: write
+  contents: read
 
 concurrency:
   group: perfil
@@ -17,9 +19,13 @@ concurrency:
 jobs:
   gerar:
     runs-on: ubuntu-latest
+    permissions:
+      contents: read
     steps:
-      - uses: actions/checkout@v5
-      - uses: actions/setup-node@v5
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5.1.0
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@a0853c24544627f65ddf259abe73b1d18a591444 # v5.0.0
         with:
           node-version: 22
       - name: Cards de estatísticas e contribuições
@@ -27,14 +33,30 @@ jobs:
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
       - name: Cobrinha do gráfico de contribuições
-        uses: Platane/snk/svg-only@v3
+        uses: Platane/snk/svg-only@d8f6715049803e982ee5ff501b6b9b7d5deeb09b # v3.5.0
         with:
           github_user_name: ${{ github.repository_owner }}
           outputs: |
             dist/cobrinha-light.svg?color_snake=#f772a3&color_dots=#ebedf0,#e1d4ff,#c3a6ff,#9b6dff,#6f3fe0
             dist/cobrinha-dark.svg?color_snake=#ff9ec4&color_dots=#161b22,#2e2566,#4b3a9e,#7a5ad6,#c9a7ff
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: perfil
+          path: dist
+          retention-days: 1
+
+  publicar:
+    needs: gerar
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4.3.0
+        with:
+          name: perfil
+          path: dist
       - name: Publicar na branch output
-        uses: crazy-max/ghaction-github-pages@v4
+        uses: crazy-max/ghaction-github-pages@df5cc2bfa78282ded844b354faee141f06b41865 # v4.2.0
         with:
           target_branch: output
           build_dir: dist
