@@ -19,14 +19,16 @@ The tour with screenshots, falling petals and more Frieren: **[astralunaproject.
 
 ### Stuff I've shipped
 
+- **[shortmill](https://github.com/AstralunaProject/shortmill)** turns a few lines of text into a captioned vertical video for TikTok, Reels or Shorts: natural voice, word-by-word captions, footage and music, on your own machine. It's a drop-in successor to the archived short-video-maker, with the same REST API and MCP tools, rendered with ffmpeg instead of headless Chrome. [Run it with Docker](https://github.com/AstralunaProject/shortmill#quick-start).
 - **[nokudos](https://github.com/AstralunaProject/nokudos)** turns a Strava or Garmin data export into a year in review: route heatmap, totals, personal bests and a card to post. No subscription required, unlike some apps. [Open it](https://astralunaproject.github.io/nokudos/).
 - **[readrecap](https://github.com/AstralunaProject/readrecap)** is the same idea for Kobo and KOReader: books finished, hours read, streaks, and the uncomfortable number of books you started. [Open it](https://astralunaproject.github.io/readrecap/).
 - **[songlift](https://github.com/AstralunaProject/songlift)** moves Spotify playlists to Navidrome, Jellyfin or M3U files from your data export, since the API now tops out at five users. [Open it](https://astralunaproject.github.io/songlift/).
 - **[cnpj-alfa-scan](https://github.com/AstralunaProject/cnpj-alfa-scan)** finds the code that will break with Brazil's alphanumeric CNPJ: `BIGINT` columns, `parseInt`, `\d{14}`, digit-only masks. CLI, GitHub Action and Semgrep rules. [Try it in the browser](https://astralunaproject.github.io/cnpj-alfa-scan/).
 - **[esocial-ts](https://github.com/AstralunaProject/esocial-ts)** builds, validates, signs and sends eSocial events from Node.js, with your A1 certificate staying on your machine.
-- **[open-servicedesk](https://github.com/AstralunaProject/open-servicedesk)** is an IT helpdesk for small companies: tickets, SLAs, email, knowledge base and asset inventory, on your own server.
+- **[open-servicedesk](https://github.com/AstralunaProject/open-servicedesk)** is an IT helpdesk for small companies: tickets, SLAs, email, knowledge base and asset inventory, on your own server with one `docker compose up`.
 - **[calculadora-rescisao-clt](https://github.com/AstralunaProject/calculadora-rescisao-clt)** calculates CLT severance pay entirely in the browser, offline. [Open it](https://astralunaproject.github.io/calculadora-rescisao-clt/).
-- **[open-contrib](https://github.com/AstralunaProject/open-contrib)** is a GitHub Action that turns an issue into an onboarding roadmap for whoever picks it up.
+- **[steam-artwork-sync](https://github.com/AstralunaProject/steam-artwork-sync)** bakes the animated Steam background into your showcase artwork, so the art looks like a window cut into the background instead of two GIFs drifting apart.
+- **[open-contrib](https://github.com/AstralunaProject/open-contrib)** turns an issue into an onboarding roadmap for whoever picks it up: which files matter, how to run the tests and where the change lands. CLI or GitHub Action.
 
 ### Side quests
 
